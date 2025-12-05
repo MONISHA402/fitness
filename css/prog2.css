@@ -1,0 +1,366 @@
+/* Basic Reset and Variables (Consistent) */
+:root {
+    --primary-red: #d11313;
+    --secondary-color: #000;
+    --text-color: #333;
+    --light-text: #777;
+    --background-color: #fff;
+    --white: #fff;
+    --dark-grey: #222;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    line-height: 1.6;
+    background-color: var(--background-color);
+    color: var(--text-color);
+}
+
+a {
+    text-decoration: none;
+    color: var(--text-color);
+}
+
+ul {
+    list-style: none;
+}
+
+.container {
+    max-width: 1300px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* --- Header / Navigation Bar (Consistent Style) --- */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 40px;
+    background-color: var(--white);
+    border-bottom: 1px solid #eee;
+}
+
+header .logo img { height: 40px; }
+.main-nav ul { display: flex; }
+.main-nav ul li { margin: 0 15px; }
+.main-nav ul li a { color: var(--secondary-color); padding-bottom: 5px; transition: color 0.3s; }
+.main-nav ul li.active a, .main-nav ul li a:hover { color: var(--primary-red); border-bottom: 2px solid var(--primary-red); }
+
+.search-profile { display: flex; align-items: center; }
+.search-box { display: flex; align-items: center; border: 1px solid #ccc; border-radius: 20px; padding: 5px 15px; margin-right: 20px; background-color: var(--white); }
+.search-box input { border: none; outline: none; padding-right: 10px; width: 150px; font-family: inherit; }
+.search-box i { color: var(--light-text); }
+.user-icons { display: flex; align-items: center; }
+.user-icons img { height: 30px; width: 30px; border-radius: 50%; object-fit: cover; margin-right: 15px; }
+.user-icons i { font-size: 18px; margin-left: 15px; cursor: pointer; color: var(--text-color); }
+.user-icons i:last-child { color: var(--dark-grey); }
+
+/* ================= DROPDOWN & NOTIFICATION ================= */
+
+.dropdown, .notification-box {
+    position: absolute;
+    top: 70px;
+    right: 40px;
+    background: white;
+    width: 250px;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    padding: 15px;
+    display: none;
+    z-index: 9999;
+}
+
+.dropdown h3, .notification-box h3 {
+    margin-bottom: 10px;
+    font-size: 16px;
+}
+
+.dropdown ul li {
+    padding: 8px;
+    cursor: pointer;
+    border-bottom: 1px solid #eee;
+}
+
+.dropdown ul li:hover {
+    background: #f5f5f5;
+}
+
+.notification-box ul li {
+    font-size: 14px;
+    margin-bottom: 10px;
+}
+/* --- Main Navigation --- */
+.main-nav {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding-left: 15px;
+    margin-top: 10px;
+}
+
+.nav-links {
+    display: flex;
+    gap: 25px;
+}
+
+.nav-links a {
+    font-weight: 500;
+    font-size: 1.5rem;
+    padding: 5px 0;
+    transition: color 0.2s;
+}
+
+.nav-links a:hover {
+    color: var(--primary-color);
+}
+
+.nav-links .active {
+    color: var(--primary-color);
+    border-bottom: 2px solid var(--primary-color);
+}
+
+
+/* --- Responsive Adjustments --- */
+@media (max-width: 768px) {
+    .header-container {
+        flex-direction: column;
+        gap: 15px;
+    }
+    .search-bar {
+        width: 100%;
+        margin: 0;
+    }
+    .main-nav {
+        padding-left: 0;
+        margin-top: 15px;
+    }
+    .nav-links {
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+    .modal-content {
+        padding: 20px;
+    }
+    .modal-content h2 {
+        font-size: 1.5em;
+        margin-bottom: 20px;
+    }
+    .input-group input, .login-btn {
+        padding: 10px;
+        font-size: 0.9em;
+    }
+    .social-login {
+        gap: 10px;
+    }
+    .social-icon {
+        width: 40px;
+        height: 40px;
+        font-size: 1em;
+    }
+}
+
+
+/* 2. Main Content Area */
+.content-container {
+    display: flex;
+    padding: 20px 40px;
+}
+
+/* 3. Sidebar Filters (Left) */
+.sidebar {
+    width: 250px;
+    margin-right: 20px;
+    background-color: #fff;
+    padding: 15px;
+    border-radius: 5px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.05);
+}
+
+.filter-section {
+    margin-bottom: 15px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #eee;
+}
+
+.filter-section h3 {
+    font-size: 16px;
+    margin-bottom: 10px;
+    font-weight: 600;
+}
+
+.filter-section.red-bg {
+    background-color: #E60000; /* Red background for the first section */
+    color: #fff;
+    padding: 15px;
+    margin-left: -15px; /* Extend to edge of sidebar padding */
+    margin-right: -15px;
+    margin-top: -15px;
+    border-radius: 5px 5px 0 0;
+}
+
+.filter-section.red-bg h3 {
+    color: #fff;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+    padding-bottom: 5px;
+}
+
+.filter-section label {
+    display: block;
+    font-size: 14px;
+    margin-bottom: 5px;
+    cursor: pointer;
+}
+
+.filter-section input[type="checkbox"],
+.filter-section input[type="radio"] {
+    margin-right: 8px;
+    /* Custom styling for inputs */
+    accent-color: #E60000;
+}
+
+.filter-section.red-bg label {
+    color: #fff;
+}
+
+.stars {
+    color: #ffc107; /* Gold color for stars */
+    font-size: 16px;
+}
+
+.submit-button {
+    width: 100%;
+    padding: 10px;
+    background-color: #E60000;
+    color: #fff;
+    border: none;
+    border-radius: 5px;
+    font-size: 16px;
+    cursor: pointer;
+    font-weight: 600;
+    margin-top: 10px;
+}
+
+/* 4. Program Cards Grid (Right) */
+.program-grid {
+    flex-grow: 1;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); /* Three columns for the cards */
+    gap: 20px;
+}
+
+.program-card {
+    background-color: #fff;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+}
+
+.card-image-placeholder {
+    height: 150px;
+    background-size: cover;
+    background-position: center;
+    position: relative;
+}
+
+/* Placeholder image URLs (you would replace these with actual image paths) */
+.program-card:nth-child(1) .card-image-placeholder { background-image: url('https://via.placeholder.com/300x150/d3d3d3/fff?text=Group+Session'); }
+.program-card:nth-child(2) .card-image-placeholder { background-image: url('https://via.placeholder.com/300x150/555555/fff?text=Lifting+Weights'); }
+.program-card:nth-child(3) .card-image-placeholder { background-image: url('https://via.placeholder.com/300x150/444444/fff?text=Weights+Rack'); }
+.program-card:nth-child(4) .card-image-placeholder { background-image: url('https://via.placeholder.com/300x150/666666/fff?text=Cycling'); }
+.program-card:nth-child(5) .card-image-placeholder { background-image: url('https://via.placeholder.com/300x150/777777/fff?text=Bench+Press'); }
+.program-card:nth-child(6) .card-image-placeholder { background-image: url('https://via.placeholder.com/300x150/888888/fff?text=Treadmill'); }
+.program-card:nth-child(7) .card-image-placeholder { background-image: url('https://via.placeholder.com/300x150/999999/fff?text=Yoga+Mat'); }
+.program-card:nth-child(8) .card-image-placeholder { background-image: url('https://via.placeholder.com/300x150/aaaaaa/fff?text=Deadlift'); }
+.program-card:nth-child(9) .card-image-placeholder { background-image: url('https://via.placeholder.com/300x150/bbbbbb/fff?text=Dumbbells'); }
+
+
+.card-bookmark {
+    position: absolute;
+    top: 0;
+    right: 0;
+    color: #E60000;
+    background: #fff;
+    padding: 8px;
+    font-size: 14px;
+    border-radius: 0 0 0 5px;
+}
+
+.card-content {
+    padding: 15px;
+}
+
+.card-content h4 {
+    font-size: 16px;
+    color: #E60000;
+    margin-bottom: 5px;
+}
+
+.card-content p {
+    font-size: 13px;
+    margin-bottom: 3px;
+    color: #555;
+}
+
+.card-content .price {
+    font-size: 14px;
+    font-weight: 700;
+    color: #333;
+    margin-top: 10px;
+    margin-bottom: 10px;
+}
+
+.subscribe-button {
+    width: 100%;
+    padding: 8px;
+    background-color: #333;
+    color: #fff;
+    border: none;
+    border-radius: 5px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.subscribe-button:hover {
+    background-color: #E60000;
+}
+
+/* --- Footer (Consistent Style) --- */
+footer {
+    background-color: gainsboro;
+    color: black;
+    padding: 40px 0 10px;
+    margin-top: 0; /* Keep flush with content */
+}
+
+.footer-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+    display: flex;
+    gap: 40px;
+}
+
+.footer-logo-section img { width: 50px; height: auto; }
+.footer-links { display: flex; flex: 1; justify-content: space-between; }
+.footer-links .column { flex: 1; }
+.footer-links h4 { font-size: 1.1em; margin-bottom: 15px; color:#e60000; }
+.footer-links ul li { margin-bottom: 8px; }
+.footer-links a { color: #000; font-size: 0.9em; }
+.footer-links a:hover { color: var(--primary-red); }
+.contact-footer p { margin-bottom: 8px; font-size: 0.9em; color: #000; }
+.contact-footer a { text-decoration: none; color: #000; }
+.contact-footer .social-icons { margin-top: 20px; display: flex; flex-direction: column; align-items: flex-start; position: relative; }
+.contact-footer .social-icons img { position: absolute; right: 0; top: -40px; width: 100px; height: 70px; object-fit: cover; border-radius: 4px; }
+.contact-footer .social-icons p { margin-bottom: 10px; }
+.contact-footer .social-icons div a { font-size: 1.5em; margin-right: 15px; color: black; }
+.copyright { text-align: center; padding-top: 20px; margin-top: 20px; border-top: 1px solid #333; font-size: 0.8em; }
+.copyright p, .copyright a { color: #000; text-decoration: none; }

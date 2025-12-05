@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fitness Center - Transform Your Body</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+
+    <header>
+    <div class="logo">
+        <img src="images/logo.png" alt="Fitness Center Logo">
+    </div>
+
+    <nav class="main-nav">
+        <ul>
+            <li class="active"><a href="index.html">Home</a></li>
+            <li><a href="program.html">Programs</a></li>
+            <li><a href="tracking.html">Tracking</a></li>
+            <li><a href="subscriptions.html">Subscriptions</a></li>
+            <li><a href="blogs.html">Blogs</a></li>
+            <li><a href="contact.html">Contact us</a></li>
+        </ul>
+    </nav>
+
+    <div class="search-profile">
+        <div class="search-box">
+            <input type="text" placeholder="Search programs">
+            <i class="fas fa-search"></i>
+        </div>
+
+        <!-- Register button (hidden after login) -->
+        <button class="btn btn-register" id="registerBtn" onclick="showRegisterModal()">Register</button>
+
+        <!-- Icons shown after login -->
+        <div class="user-icons hidden" id="logged-in-icons">
+            <img src="images/Photo by Clem Onojeghuo.png" alt="User Profile" class="profile" id="profile">
+            <a href="wishlist.html" class="icon-btn"><i class="fas fa-heart"></i></a>
+            <a href="#" class="icon-btn" id="bell"><i class="fas fa-bell"></i></a>
+        </div>
+    </div>
+</header>
+
+<!-- REGISTER MODAL -->
+<div id="register-modal" class="modal hidden">
+    <div class="modal-content register-box">
+        <span class="close-btn" onclick="closeModal('register-modal')">&times;</span>
+
+        <h2>Register Free!</h2>
+
+        <form id="login-form">
+            <input type="email" placeholder="Enter your e-mail" required>
+            <input type="password" placeholder="Password" required>
+
+            <div class="login-row">
+                <button type="submit" class="btn btn-login">Login</button>
+                <a href="#" class="forgot-password">Forget your password?</a>
+            </div>
+        </form>
+    </div>
+
+    <div class="modal-image">
+        <img src="images/filter image.avif" alt="Image">
+    </div>
+</div>
+
+<!-- SUCCESS MODAL -->
+<div id="success-modal" class="modal hidden">
+    <div class="modal-content success-box">
+        <div class="success-message-box">
+            <p>Login Successfully</p>
+        </div>
+    </div>
+
+    <div class="modal-image">
+        <img src="images/filter image.avif" alt="Image">
+    </div>
+</div>
+
+
+    <main>
+
+        <section class="hero-section">
+            <!-- Background Image -->
+            <img class="hero-image" src="images/hero.webp" alt="People working out">
+
+            <!-- Center Content -->
+            <div class="hero-content">
+                <h2>Transform Your Body</h2>
+                <h1>Lead Your Life</h1>
+                <p class="hero-text">
+                Build strength, confidence and health with our personalized fitness plans.
+                </p>
+
+                <div class="hero-main-buttons">
+                <button class="btn-start-now">Get Started</button>
+                <button class="btn-start-now outline">Explore →</button>
+                </div>
+            </div>
+
+            <!-- Bottom Buttons & Trust Section -->
+            <div class="hero-buttons">
+                <div class="trust-box">
+                <img src="images/Group 452.png" alt="Trusted users">
+                <div class="circle">+</div>
+                <p class="hero-text">4k people trust our fitness programs</p>
+                </div>
+            </div>
+        </section>
+
+
+        <section class="choose-us-section container">
+            <h2>Why Choose Us</h2>
+            <div class="choose-us-grid">
+                <div class="choose-us-card">
+                    <img src="images/image.png" alt="Trainer 1">
+                </div>
+                <div class="choose-us-card">
+                    <img src="images/image 2.webp" alt="Dynamic Workout">
+                </div>
+                <div class="choose-us-card">
+                    <img src="images/image3.webp" alt="Diet Plan">
+                </div>
+                <div class="choose-us-card">
+                    <img src="images/image4.webp" alt="Results">
+                </div>
+            </div>
+            
+            <div class="choose-us-footer">
+                 <div class="choose-us-main-image">
+                    <img src="images/trainer about.webp" alt="Man lifting leg weights">
+                </div>
+                <div class="about-us-box">
+                    <h3>About us</h3>
+                    <p>We're passionate about fitness and helping you achieve your goals. Our platform offers personalized workout plans, certified trainers, nutrition guidance, and tracking tools to ensure you stay motivated and see real results. We believe in making fitness accessible to everyone, everywhere.</p>
+                    <p>Our commitment is to guide you on a journey to better health, strength, and overall well-being. Join thousands who have transformed their lives with our proven programs.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="popular-programs-section container">
+            <h2>Popular Programs</h2>
+            <div class="programs-grid">
+                <div class="program-card-small">
+                    <img src="images/yoga.webp" alt="Yoga in nature">
+                    <p>Yoga & Meditation</p>
+                </div>
+                <div class="program-card-small">
+                    <img src="images/weight.webp" alt="HIIT training">
+                    <p>HIIT & Cardio</p>
+                </div>
+                <div class="program-card-small">
+                    <img src="images/nurtri.webp" alt="Weight loss woman">
+                    <p>Weight Loss</p>
+                </div>
+                <div class="program-card-small">
+                    <img src="images/image.png" alt="Strength training man">
+                    <p>Strength</p>
+                </div>
+            </div>
+        </section>
+        
+        <section class="subscription-plans-section container">
+            <h2>Subscription</h2>
+            <div class="plans-grid">
+                <div class="plan-card">
+                    <h3>Basic Plan</h3>
+                    <p class="price">$7/Mon</p>
+                    <div class="trial-tag no-trial">No Free Trial</div>
+                    <ul>
+                        <li><i class="fas fa-times-circle"></i> Limited Access(only)</li>
+                        <li><i class="fas fa-check-circle"></i> Group challenges</li>
+                        <li><i class="fas fa-check-circle"></i> All Resources</li>
+                        <li><i class="fas fa-times-circle"></i> Nutrition tracking</li>
+                        <li><i class="fas fa-times-circle"></i> Trainer support</li>
+                    </ul>
+                    <a href="subscriptions.html" class="btn btn-subscribe">Subscribe Now</a>
+                </div>
+                <div class="plan-card premium">
+                    <h3>Premium Plan</h3>
+                    <p class="price">$39/Mon</p>
+                    <div class="trial-tag">14 Days Free Trial</div>
+                    <ul>
+                        <li><i class="fas fa-check-circle"></i> Access to advanced workouts</li>
+                        <li><i class="fas fa-check-circle"></i> Group challenges</li>
+                        <li><i class="fas fa-check-circle"></i> All Resources</li>
+                        <li><i class="fas fa-check-circle"></i> Nutrition tracking</li>
+                        <li><i class="fas fa-check-circle"></i> Trainer support</li>
+                    </ul>
+                    <a href="subscriptions.html" class="btn btn-subscribe">Subscribe Now</a>
+                </div>
+                <div class="plan-card">
+                    <h3>Standard Plan</h3>
+                    <p class="price">$19/Mon</p>
+                    <div class="trial-tag">7 Days Free Trial</div>
+                    <ul>
+                        <li><i class="fas fa-check-circle"></i> Access to advanced workouts</li>
+                        <li><i class="fas fa-check-circle"></i> Group challenges</li>
+                        <li><i class="fas fa-check-circle"></i> All Resources</li>
+                        <li><i class="fas fa-check-circle"></i> Nutrition tracking</li>
+                        <li><i class="fas fa-check-circle"></i> Trainer support</li>
+                    </ul>
+                    <a href="subscriptions.html" class="btn btn-subscribe">Subscribe Now</a>
+                </div>
+            </div>
+        </section>
+        
+        <section class="trainers-section container">
+            <h2>Our Trainers</h2>
+            <div class="trainers-grid">
+                <div class="trainer-card">
+                    <img src="images/trainer.webp" alt="Trainer A">
+                    <h4>Ravi Sharma</h4>
+                    <p>Strength Coach</p>
+                </div>
+                <div class="trainer-card">
+                    <img src="images/exercise.webp" alt="Trainer B">
+                    <h4>Sophia Thomas</h4>
+                    <p>Yoga Expert</p>
+                </div>
+                <div class="trainer-card">
+                    <img src="images/nutritionnist.webp" alt="Trainer C">
+                    <h4>Alex Varghese</h4>
+                    <p>Nutrition Specialist</p>
+                </div>
+                <div class="trainer-card">
+                    <img src="images/gym trainer.webp" alt="Trainer D">
+                    <h4>Mark Rutto</h4>
+                    <p>Cardio Master</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="faq-section container">
+            <h2>Frequently Asked Questions (FAQ)</h2>
+            <div class="faq-list">
+                <div class="faq-item" onclick="toggleFaq('faq1')">
+                    <div class="faq-question">
+                        <span>1. Do I need to be fit before joining?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer" id="faq1">
+                        <p>No, you do not need to be fit before joining! Our programs are designed to meet you where you are. We offer beginner-friendly workouts, guided sessions, and personalized plans to help you build strength and endurance at your own pace.</p>
+                    </div>
+                </div>
+                <div class="faq-item" onclick="toggleFaq('faq2')">
+                    <div class="faq-question">
+                        <span>2. What types of classes do you offer?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer" id="faq2">
+                        <p>We offer a wide range of classes including strength training, Yoga, Pilates, aerobic classes, HIIT (High-Intensity Interval Training), running programs, and specialized courses focusing on nutrition and mobility. Our subscription plans give you access to our entire library.</p>
+                    </div>
+                </div>
+                <div class="faq-item" onclick="toggleFaq('faq3')">
+                    <div class="faq-question">
+                        <span>3. Can I try a class before committing?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer" id="faq3">
+                        <p>Yes, absolutely! We offer free trials for our Premium and Standard plans, as indicated on the subscription section. This allows you to explore our video library and try a range of workout sessions before making a full commitment. The Basic plan, however, has no free trial.</p>
+                    </div>
+                </div>
+                <div class="faq-item" onclick="toggleFaq('faq4')">
+                    <div class="faq-question">
+                        <span>4. What equipment do I need for online classes?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer" id="faq4">
+                        <p>Most of our beginner and yoga classes require minimal equipment—just a yoga mat and comfortable workout clothes. For strength classes, small weights (dumbbells or household items) may be recommended, but we offer plenty of bodyweight options for all levels.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-logo-section">
+                <img src="images/logo.png" alt="Fitness Center Logo">
+            </div>
+            <div class="footer-links">
+                <div class="column">
+                    <h4>About Us</h4>
+                    <ul>
+                        <li><a href="#">Who We Are</a></li>
+                        <li><a href="#">Our Mission</a></li>
+                        <li><a href="#">How It Works</a></li>
+                        <li><a href="#">Success</a></li>
+                        <li><a href="#">Courses</a></li>
+                    </ul>
+                </div>
+                <div class="column">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#">Browse</a></li>
+                        <li><a href="#">Packages</a></li>
+                        <li><a href="#">Categories</a></li>
+                        <li><a href="#">Support</a></li>
+                        <li><a href="#">Blog</a></li>
+                    </ul>
+                </div>
+                <div class="column">
+                    <h4>Feature</h4>
+                    <ul>
+                        <li><a href="#">HIIT</a></li>
+                        <li><a href="#">Strength</a></li>
+                        <li><a href="#">Yoga</a></li>
+                        <li><a href="#">Cardio</a></li>
+                        <li><a href="#">Cycling</a></li>
+                    </ul>
+                </div>
+                <div class="column contact-footer">
+                    <h4>Contact & Social</h4>
+                    <p>123 saik Street, Chennai, TN</p>
+                    <p>+91-7867980-688</p>
+                    <p><a href="mailto:Fitness@fitnesscenter.com">Fitness@fitnesscenter.com</a></p>
+                    <div class="social-icons">
+                        <img src="images/dumble.webp" alt="Dumbbells">
+                        <p>Follow Us On :</p>
+                        <div>
+                            <a href="#"><i class="fab fa-youtube"></i></a>
+                            <a href="#"><i class="fab fa-google-plus-g"></i></a>
+                            <a href="#"><i class="fab fa-facebook-f"></i></a>
+                            <a href="#"><i class="fab fa-instagram"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>&copy; 2025 Fitness center. All rights reserved. | <a href="#">Terms & Conditions</a> | <a href="#">Privacy Policy</a></p>
+        </div>
+    </footer>
+
+    
+<!-- Profile Dropdown -->
+<div class="dropdown" id="profileDropdown">
+    <h3>My Accounts</h3>
+    <ul>
+        <a href="myacc.html" style="text-decoration: none;"><li>Personal Information</li></a>
+       
+        <a href="premium.html"  style="text-decoration: none;"><li>My Program</li></a>
+        <a href="psw.html"  style="text-decoration: none;"><li>Password Manager</li></a>
+        <a href="logout.html"  style="text-decoration: none;"><li>Logout</li></a>
+    </ul>
+</div>
+
+<!-- Notification Box -->
+<div class="notification-box" id="notificationBox">
+    <h3>Program Notification Messages</h3>
+    <ul>
+        <li>“New program Available.”</li>
+        <li>“New program Alert!.”</li>
+        <li>“Advance fitneswellness Techniques!” is now live.start learning the latest in worlswide and user flows today.</li>
+    </ul>
+</div>
+<script>
+/* ================================
+   MODAL & LOGIN FLOW (FIXED)
+================================ */
+function showRegisterModal() {
+    document.getElementById("register-modal").classList.remove("hidden");
+}
+
+function closeModal(id) {
+    document.getElementById(id).classList.add("hidden");
+}
+
+// LOGIN FUNCTION
+function handleLogin(e) {
+    e.preventDefault();
+
+    localStorage.setItem("isLoggedIn", "true");
+
+    closeModal("register-modal");
+
+    // Show success modal
+    document.getElementById("success-modal").classList.remove("hidden");
+
+    setTimeout(() => {
+        closeModal("success-modal");
+        showUserIcons();
+    }, 1200);
+}
+
+// Show profile icons & hide register button
+function showUserIcons() {
+    document.getElementById("registerBtn").classList.add("hidden");
+    document.getElementById("logged-in-icons").classList.remove("hidden");
+}
+
+// On page load, restore login
+document.addEventListener("DOMContentLoaded", () => {
+    const loginForm = document.getElementById("login-form");
+
+    if (loginForm) {
+        loginForm.addEventListener("submit", handleLogin);
+    }
+
+    if (localStorage.getItem("isLoggedIn") === "true") {
+        showUserIcons();
+    }
+});
+
+
+/* ================================
+   FAQ ACCORDION (WORKING)
+================================ */
+
+window.toggleFaq = function(id) {
+  const answer = document.getElementById(id);
+  const questionDiv = answer.previousElementSibling;
+  const icon = questionDiv.querySelector('i');
+
+  const isOpen = answer.classList.contains('open');
+
+  document.querySelectorAll('.faq-answer').forEach(ans => {
+    ans.classList.remove('open');
+    ans.previousElementSibling.querySelector('i')
+      .classList.replace('fa-chevron-up', 'fa-chevron-down');
+  });
+
+  if (!isOpen) {
+    answer.classList.add('open');
+    icon.classList.replace('fa-chevron-down', 'fa-chevron-up');
+  }
+};
+
+
+/* ================================
+   PROFILE & NOTIFICATION POPUPS ✅
+================================ */
+
+document.addEventListener('DOMContentLoaded', () => {
+
+  const profile = document.getElementById('profile');
+  const dropdown = document.getElementById('profileDropdown');
+  const bell = document.getElementById('bell');
+  const notification = document.getElementById('notificationBox');
+
+  // ✅ Run ONLY when icons exist (after login)
+  if (profile && bell) {
+
+    // Profile dropdown
+    profile.addEventListener('click', (e) => {
+      e.stopPropagation();
+      dropdown.style.display =
+        dropdown.style.display === 'block' ? 'none' : 'block';
+      notification.style.display = 'none';
+    });
+
+    // Bell notifications
+    bell.addEventListener('click', (e) => {
+      e.stopPropagation();
+      notification.style.display =
+        notification.style.display === 'block' ? 'none' : 'block';
+      dropdown.style.display = 'none';
+    });
+
+    // Click outside close
+    document.addEventListener('click', () => {
+      dropdown.style.display = 'none';
+      notification.style.display = 'none';
+    });
+  }
+});
+</script>
+
+
+</body>
+</html>

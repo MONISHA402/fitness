@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premium Program & Payment</title>
+    <link rel="stylesheet" href="css/premium.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+
+    <header>
+        <div class="logo">
+            <img src="images/logo.png" alt="Fitness Center Logo">
+        </div>
+        <nav class="main-nav">
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li ><a href="program.html">Programs</a></li>
+                <li><a href="tracking.html">Tracking</a></li>
+                <li class="active"><a href="subscription.html">Subscriptions</a></li>
+                <li><a href="blog.html">Blogs</a></li>
+                <li><a href="contact.html">Contact us</a></li>
+            </ul>
+        </nav>
+        <div class="search-profile">
+            <div class="search-box">
+                <input type="text" placeholder="Search programs">
+                <i class="fas fa-search"></i>
+            </div>
+            <div class="user-icons " id="logged-in-icons">
+                <img src="images/Photo by Clem Onojeghuo.png" alt="User Profile" class="profile" id="profile">
+                <a href="wishlist.html" class="icon-btn"><i class="fas fa-heart"></i></a>
+                <a href="#" class="icon-btn" id="bell"><i class="fas fa-bell"></i></a>
+            </div>
+        </div>
+    </header>
+    <!-- Profile Dropdown -->
+<div class="dropdown" id="profileDropdown">
+    <h3>My Accounts</h3>
+    <ul>
+        <a href="myacc.html" style="text-decoration: none;"><li>Personal Information</li></a>
+        <a href="premium.html"  style="text-decoration: none;"><li>My Program</li></a>
+        <a href="psw.html"  style="text-decoration: none;"><li>Password Manager</li></a>
+        <a href="logout.html"  style="text-decoration: none;"><li>Logout</li></a>
+    </ul>
+</div>
+
+<!-- Notification Box -->
+<div class="notification-box" id="notificationBox">
+    <h3>Program Notification Messages</h3>
+    <ul>
+        <li>“New program Available.”</li>
+        <li>“New program Alert!.”</li>
+        <li>“Advance fitneswellness Techniques!” is now live.start learning the latest in worlswide and user flows today.</li>
+    </ul>
+</div>
+
+    <main class="container">
+        
+        <h1 class="page-title">Premium program</h1>
+
+        <section id="program-details" class="page-step active">
+            <div class="premium-layout">
+                <div class="premium-card">
+                    <h2>Premium Plan</h2>
+                    <div class="trial-tag">14 Days Free Trial</div>
+                    <div class="included-features" style="margin-left: 250px;">
+                    
+                    <ul>
+                        <li><i class="fas fa-check-circle" style="color: rgb(28, 187, 28);"></i> Daily Guided Workouts</li>
+                        <li><i class="fas fa-check-circle" style="color: rgb(28, 187, 28);"></i> Nutrition & Meal Plans</li>
+                        <li><i class="fas fa-check-circle" style="color: rgb(28, 187, 28);"></i> Weekly Progress Tracking</li>
+                        <li><i class="fas fa-check-circle" style="color: rgb(28, 187, 28);"></i> Motivational Challenges</li>
+                        <li><i class="fas fa-check-circle" style="color: rgb(28, 187, 28);"></i> Expert Tips & Coaching</li>
+                    </ul>
+                    </div>
+                    <p class="price" style="margin-top: -180px;color: rgb(30, 146, 218);">$39/Mon</p>
+                    
+                    <button class="btn btn-subscribe" onclick="showPaymentSelection()">Subscribe Now</button>
+                    
+                
+                    <p class="trainer">Trainer : Sofiya Thomas</p>
+                </div>
+
+                <div class="included-features" >
+                    <h3>What's Included</h3>
+                    <ul>
+                        <li ><i class="fas fa-check-circle " style="color: rgb(30, 197, 30);"></i> Daily Guided Workouts</li>
+                        <li><i class="fas fa-check-circle" style="color: rgb(32, 194, 32);"></i> Nutrition & Meal Plans</li>
+                        <li><i class="fas fa-check-circle" style="color: rgb(28, 187, 28);"></i> Weekly Progress Tracking</li>
+                        <li><i class="fas fa-check-circle" style="color: rgb(28, 187, 28);"></i> Motivational Challenges</li>
+                        <li><i class="fas fa-check-circle" style="color: rgb(28, 187, 28);"></i> Expert Tips & Coaching</li>
+                    </ul>
+                </div>
+
+                
+            </div>
+            
+            <div id="payment-selection-block" class="payment-selection-block">
+                <div class="toggle-header" onclick="togglePaymentSelection()">
+                    <h2>Payment Selection</h2>
+                    <i id="payment-arrow" class="fas fa-chevron-up"></i>
+                </div>
+                <div id="payment-options" class="payment-options show">
+                    <div class="payment-option" onclick="showPaymentForm()">
+                        <p>Credit card</p>
+                        <img src="images/credit.webp" alt="Credit card icon">
+                    </div>
+                    <div class="payment-option" onclick="showPaymentForm()">
+                        <p>Debit card</p>
+                        <img src="images/debit.webp" alt="Debit card icon">
+                    </div>
+                    <div class="payment-option" onclick="showPaymentForm()">
+                        <p>Google pay</p>
+                        <img src="images/gpay.webp" alt="Google Pay icon">
+                    </div>
+                    <div class="payment-option" onclick="showPaymentForm()">
+                        <p>UPI</p>
+                        <img src="images/upi.webp" alt="UPI icon">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="payment-form-step" class="page-step hidden">
+             <div class="premium-layout payment-context">
+                 <div class="premium-card">
+                    <h2>Premium Plan</h2>
+                    <div class="trial-tag">14 Days Free Trial</div>
+                    <p class="price">$39/Mon</p>
+                    <button class="btn btn-subscribe inactive">Subscribe Now</button>
+                    <p class="trainer">Trainer : Sofiya Thomas</p>
+                </div>
+
+                <div class="included-features">
+                    <h3>What's Included</h3>
+                    <ul>
+                        <li><i class="fas fa-check-circle"></i> Daily Guided Workouts</li>
+                        <li><i class="fas fa-check-circle"></i> Nutrition & Meal Plans</li>
+                        <li><i class="fas fa-check-circle"></i> Weekly Progress Tracking</li>
+                        <li><i class="fas fa-check-circle"></i> Motivational Challenges</li>
+                        <li><i class="fas fa-check-circle"></i> Expert Tips & Coaching</li>
+                    </ul>
+                </div>
+                
+            </div>
+            
+            <form id="card-payment-form">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="card-holder">Card Holder Name</label>
+                        <input type="text" id="card-holder" name="cardHolder" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="card-number">Card Number</label>
+                        <input type="text" id="card-number" name="cardNumber" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="expiry-date">Expiry Date</label>
+                        <input type="text" id="expiry-date" name="expiryDate" placeholder="MM/YY" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="cvv">CVV</label>
+                        <input type="text" id="cvv" name="cvv" required>
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-proceed">Proceed</button>
+            </form>
+        </section>
+        
+        <section id="payment-success-step" class="page-step hidden">
+            <div class="premium-layout payment-context">
+                 <div class="premium-card">
+                    <h2>Premium Plan</h2>
+                    <div class="trial-tag">14 Days Free Trial</div>
+                    <p class="price">$39/Mon</p>
+                    <button class="btn btn-subscribe inactive">Subscribe Now</button>
+                    <p class="trainer">Trainer : Sofiya Thomas</p>
+                </div>
+
+                <div class="included-features">
+                    <h3>What's Included</h3>
+                    <ul>
+                        <li><i class="fas fa-check-circle"></i> Daily Guided Workouts</li>
+                        <li><i class="fas fa-check-circle"></i> Nutrition & Meal Plans</li>
+                        <li><i class="fas fa-check-circle"></i> Weekly Progress Tracking</li>
+                        <li><i class="fas fa-check-circle"></i> Motivational Challenges</li>
+                        <li><i class="fas fa-check-circle"></i> Expert Tips & Coaching</li>
+                    </ul>
+                </div>
+                 
+            </div>
+
+            <div class="success-message">
+                <div class="success-icon"><i class="fas fa-check"></i></div>
+                <p class="status-text">payment done successfully</p>
+                <p class="order-placed">Order has been placed</p>
+            </div>
+        </section>
+    
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-logo-section">
+                <img src="images/logo.png" alt="Fitness Center Logo">
+            </div>
+            <div class="footer-links">
+                <div class="column">
+                    <h4>About Us</h4>
+                    <ul>
+                        <li><a href="#">Who We Are</a></li>
+                        <li><a href="#">Our Mission</a></li>
+                        <li><a href="#">How It Works</a></li>
+                        <li><a href="#">Success</a></li>
+                        <li><a href="#">Courses</a></li>
+                    </ul>
+                </div>
+                <div class="column">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#">Browse</a></li>
+                        <li><a href="#">Packages</a></li>
+                        <li><a href="#">Categories</a></li>
+                        <li><a href="#">Support</a></li>
+                        <li><a href="#">Blog</a></li>
+                    </ul>
+                </div>
+                <div class="column">
+                    <h4>Feature</h4>
+                    <ul>
+                        <li><a href="#">HIIT</a></li>
+                        <li><a href="#">Strength</a></li>
+                        <li><a href="#">Yoga</a></li>
+                        <li><a href="#">Cardio</a></li>
+                        <li><a href="#">Cycling</a></li>
+                    </ul>
+                </div>
+                <div class="column contact-footer">
+                    <h4>Contact & Social</h4>
+                    <p>123 saik Street, Chennai, TN</p>
+                    <p>+91-7867980-688</p>
+                    <p><a href="mailto:Fitness@fitnesscenter.com">Fitness@fitnesscenter.com</a></p>
+                    <div class="social-icons">
+                        <img src="images/dumble.webp" alt="Dumbbells">
+                        <p>Follow Us On :</p>
+                        <div>
+                            <a href="#"><i class="fab fa-youtube"></i></a>
+                            <a href="#"><i class="fab fa-google-plus-g"></i></a>
+                            <a href="#"><i class="fab fa-facebook-f"></i></a>
+                            <a href="#"><i class="fab fa-instagram"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>&copy; 2025 Fitness center. All rights reserved. | <a href="#">Terms & Conditions</a> | <a href="#">Privacy Policy</a></p>
+        </div>
+    </footer>
+
+    
+    <script >
+       
+document.addEventListener('DOMContentLoaded', () => {
+    // Handle form submission to show success message
+    const form = document.getElementById('card-payment-form');
+    if (form) {
+        form.addEventListener('submit', function(event) {
+            event.preventDefault(); // Prevent actual form submission
+            showSuccessMessage();
+        });
+    }
+
+    // Initialize the payment options to be open on load
+    const paymentOptions = document.getElementById('payment-options');
+    const paymentArrow = document.getElementById('payment-arrow');
+    if (paymentOptions && paymentArrow) {
+        paymentOptions.classList.add('show');
+        paymentArrow.classList.remove('fa-chevron-down');
+        paymentArrow.classList.add('fa-chevron-up');
+    }
+});
+
+// ✅ Toggle Payment Selection accordion
+function togglePaymentSelection() {
+    const options = document.getElementById('payment-options');
+    const arrow = document.getElementById('payment-arrow');
+    
+    options.classList.toggle('show');
+    
+    if (options.classList.contains('show')) {
+        arrow.classList.remove('fa-chevron-down');
+        arrow.classList.add('fa-chevron-up');
+    } else {
+        arrow.classList.remove('fa-chevron-up');
+        arrow.classList.add('fa-chevron-down');
+    }
+}
+
+// ✅ Navigate to the Payment Form step
+function showPaymentForm() {
+    document.getElementById('program-details').classList.remove('active');
+    document.getElementById('payment-form-step').classList.add('active');
+    document.getElementById('payment-success-step').classList.remove('active');
+}
+
+// ✅ SHOW SUCCESS + AUTO REDIRECT TO DASHBOARD
+function showSuccessMessage() {
+    document.getElementById('program-details').classList.remove('active');
+    document.getElementById('payment-form-step').classList.remove('active');
+    document.getElementById('payment-success-step').classList.add('active');
+
+    // ✅ AUTO REDIRECT AFTER 3 SECONDS
+    setTimeout(() => {
+        window.location.href = "dashbord.html";   
+    }, 3000);
+}
+
+// ✅ Initial Subscribe Button (keeps payment open)
+function showPaymentSelection() {
+    const options = document.getElementById('payment-options');
+    const arrow = document.getElementById('payment-arrow');
+    
+    options.classList.add('show');
+    arrow.classList.remove('fa-chevron-down');
+    arrow.classList.add('fa-chevron-up');
+}
+
+const profile = document.getElementById('profile');
+    const dropdown = document.getElementById('profileDropdown');
+    const bell = document.getElementById('bell');
+    const notification = document.getElementById('notificationBox');
+
+    // Toggle dropdown
+    profile.addEventListener('click', () => {
+    dropdown.style.display = dropdown.style.display === 'block' ? 'none' : 'block';
+    notification.style.display = 'none';
+    });
+
+    // Toggle notification box
+    bell.addEventListener('click', () => {
+    notification.style.display = notification.style.display === 'block' ? 'none' : 'block';
+    dropdown.style.display = 'none';
+    });
+
+    // Hide both when clicking outside
+    document.addEventListener('click', (e) => {
+    if (!profile.contains(e.target) && !dropdown.contains(e.target) &&
+        !bell.contains(e.target) && !notification.contains(e.target)) {
+        dropdown.style.display = 'none';
+        notification.style.display = 'none';
+    }
+    });
+
+    </script>
+</body>
+</html>

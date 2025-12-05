@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>wishlist</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+    <style>
+        /* Basic Reset and Variables (Consistent) */
+:root {
+    --primary-red: #d11313;
+    --secondary-color: #000;
+    --text-color: #333;
+    --light-text: #777;
+    --background-color: #fff;
+    --white: #fff;
+    --dark-grey: #222;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    line-height: 1.6;
+    background-color: var(--background-color);
+    color: var(--text-color);
+}
+
+a {
+    text-decoration: none;
+    color: var(--text-color);
+}
+
+ul {
+    list-style: none;
+}
+
+.container {
+    max-width: 1300px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* --- Header / Navigation Bar (Consistent Style) --- */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 40px;
+    background-color: var(--white);
+    border-bottom: 1px solid #eee;
+}
+
+header .logo img { height: 40px; }
+.main-nav ul { display: flex; }
+.main-nav ul li { margin: 0 15px; }
+.main-nav ul li a { color: var(--secondary-color); padding-bottom: 5px; transition: color 0.3s; }
+.main-nav ul li.active a, .main-nav ul li a:hover { color: var(--primary-red); border-bottom: 2px solid var(--primary-red); }
+
+.search-profile { display: flex; align-items: center; }
+.search-box { display: flex; align-items: center; border: 1px solid #ccc; border-radius: 20px; padding: 5px 15px; margin-right: 20px; background-color: var(--white); }
+.search-box input { border: none; outline: none; padding-right: 10px; width: 150px; font-family: inherit; }
+.search-box i { color: var(--light-text); }
+.user-icons { display: flex; align-items: center; }
+.user-icons img { height: 30px; width: 30px; border-radius: 50%; object-fit: cover; margin-right: 15px; }
+.user-icons i { font-size: 18px; margin-left: 15px; cursor: pointer; color: var(--text-color); }
+.user-icons i:last-child { color: var(--dark-grey); }
+
+/* ================= DROPDOWN & NOTIFICATION ================= */
+
+.dropdown, .notification-box {
+    position: absolute;
+    top: 70px;
+    right: 40px;
+    background: white;
+    width: 250px;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    padding: 15px;
+    display: none;
+    z-index: 9999;
+}
+
+.dropdown h3, .notification-box h3 {
+    margin-bottom: 10px;
+    font-size: 16px;
+}
+
+.dropdown ul li {
+    padding: 8px;
+    cursor: pointer;
+    border-bottom: 1px solid #eee;
+}
+
+.dropdown ul li:hover {
+    background: #f5f5f5;
+}
+
+.notification-box ul li {
+    font-size: 14px;
+    margin-bottom: 10px;
+}
+
+/* Title */
+.wishlist-title {
+  text-align: center;
+  font-size: 28px;
+  margin-bottom: 30px;
+  font-weight: bold;
+}
+
+/* Main Container */
+.wishlist-container {
+  max-width: 1200px;
+  margin: auto;
+  background: white;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 0 15px rgba(0,0,0,0.1);
+}
+
+/* Header Bar */
+.wishlist-header {
+  background: #ff3b30;
+  color: white;
+  display: grid;
+  grid-template-columns: 1fr 1.5fr 1fr 1fr 1.5fr;
+  padding: 18px;
+  font-size: 18px;
+  font-weight: 500;
+  text-align: center;
+}
+
+/* Data Row */
+.wishlist-row {
+  display: grid;
+  grid-template-columns: 1fr 1.5fr 1fr 1fr 1.5fr;
+  align-items: center;
+  padding: 25px 18px;
+  background: #fdfdfd;
+}
+
+/* Program Image */
+.program-img img {
+  width: 140px;
+  height: 90px;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+/* Text Styling */
+.program-name,
+.program-price,
+.program-date {
+  font-size: 18px;
+  font-weight: 600;
+  text-align: center;
+  color: #111;
+}
+
+/* Button */
+.subscribe-btn {
+  background: #ff3b30;
+  color: white;
+  padding: 12px 26px;
+  border: none;
+  border-radius: 30px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.subscribe-btn:hover {
+  background: #d62820;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .wishlist-header,
+  .wishlist-row {
+    grid-template-columns: 1fr;
+    text-align: center;
+    row-gap: 15px;
+  }
+
+  .program-img img {
+    width: 100%;
+    height: auto;
+  }
+}
+
+
+/* --- Footer (Consistent Style) --- */
+footer {
+    background-color: gainsboro;
+    color: black;
+    padding: 40px 0 10px;
+    margin-top: 0; /* Keep flush with content */
+}
+
+.footer-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+    display: flex;
+    gap: 40px;
+}
+
+.footer-logo-section img { width: 50px; height: auto; }
+.footer-links { display: flex; flex: 1; justify-content: space-between; }
+.footer-links .column { flex: 1; }
+.footer-links h4 { font-size: 1.1em; margin-bottom: 15px; color:#e60000; }
+.footer-links ul li { margin-bottom: 8px; }
+.footer-links a { color: #000; font-size: 0.9em; }
+.footer-links a:hover { color: var(--primary-red); }
+.contact-footer p { margin-bottom: 8px; font-size: 0.9em; color: #000; }
+.contact-footer a { text-decoration: none; color: #000; }
+.contact-footer .social-icons { margin-top: 20px; display: flex; flex-direction: column; align-items: flex-start; position: relative; }
+.contact-footer .social-icons img { position: absolute; right: 0; top: -40px; width: 100px; height: 70px; object-fit: cover; border-radius: 4px; }
+.contact-footer .social-icons p { margin-bottom: 10px; }
+.contact-footer .social-icons div a { font-size: 1.5em; margin-right: 15px; color: black; }
+.copyright { text-align: center; padding-top: 20px; margin-top: 20px; border-top: 1px solid #333; font-size: 0.8em; }
+.copyright p, .copyright a { color: #000; text-decoration: none; }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo">
+            <img src="images/logo.png" alt="Fitness Center Logo">
+        </div>
+        <nav class="main-nav">
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li class="active"><a href="program.html">Programs</a></li>
+                <li><a href="tracking.html">Tracking</a></li>
+                <li><a href="subscription.html">Subscriptions</a></li>
+                <li><a href="blog.html">Blogs</a></li>
+                <li><a href="contact.html">Contact us</a></li>
+            </ul>
+        </nav>
+        <div class="search-profile">
+            <div class="search-box">
+                <input type="text" placeholder="Search programs">
+                <i class="fas fa-search"></i>
+            </div>
+            <div class="user-icons " id="logged-in-icons">
+                <img src="images/Photo by Clem Onojeghuo.png" alt="User Profile" class="profile" id="profile">
+                <a href="wishlist.html" class="icon-btn"><i class="fas fa-heart"></i></a>
+                <a href="#" class="icon-btn" id="bell"><i class="fas fa-bell"></i></a>
+            </div>
+        </div>
+    </header>
+    <!-- Profile Dropdown -->
+<div class="dropdown" id="profileDropdown">
+    <h3>My Accounts</h3>
+    <ul>
+        <a href="myacc.html" style="text-decoration: none;"><li>Personal Information</li></a>
+        <a href="premium.html"  style="text-decoration: none;"><li>My Program</li></a>
+        <a href="psw.html"  style="text-decoration: none;"><li>Password Manager</li></a>
+        <a href="logout.html"  style="text-decoration: none;"><li>Logout</li></a>
+    </ul>
+</div>
+
+<!-- Notification Box -->
+<div class="notification-box" id="notificationBox">
+    <h3>Program Notification Messages</h3>
+    <ul>
+        <li>“New program Available.”</li>
+        <li>“New program Alert!.”</li>
+        <li>“Advance fitneswellness Techniques!” is now live.start learning the latest in worlswide and user flows today.</li>
+    </ul>
+</div>
+
+
+<h2 class="wishlist-title">Whislist Section</h2>
+
+  <div class="wishlist-container">
+
+    <!-- Header Row -->
+    <div class="wishlist-header">
+      <div>My Program</div>
+      <div>Names</div>
+      <div>Subscription</div>
+      <div>Start Date</div>
+      <div>Subscription Status</div>
+    </div>
+
+    <!-- Data Row -->
+    <div class="wishlist-row">
+      <div class="program-img">
+        <img src="images/exercise.webp" alt="program">
+      </div>
+
+      <div class="program-name">
+        Weight loss program
+      </div>
+
+      <div class="program-price">
+        Rs.2,500/Mon
+      </div>
+
+      <div class="program-date">
+        22 July 2025
+      </div>
+
+      <div class="program-status">
+        <a href="premium.html" style="text-decoration: none;"> <button class="subscribe-btn">Add Subscription</button></a>
+      </div>
+    </div>
+
+  </div>
+
+<footer>
+        <div class="footer-content">
+            <div class="footer-logo-section">
+                <img src="images/logo.png" alt="Fitness Center Logo">
+            </div>
+            <div class="footer-links">
+                <div class="column">
+                    <h4>About Us</h4>
+                    <ul>
+                        <li><a href="#">Who We Are</a></li>
+                        <li><a href="#">Our Mission</a></li>
+                        <li><a href="#">How It Works</a></li>
+                        <li><a href="#">Success</a></li>
+                        <li><a href="#">Courses</a></li>
+                    </ul>
+                </div>
+                <div class="column">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#">Browse</a></li>
+                        <li><a href="#">Packages</a></li>
+                        <li><a href="#">Categories</a></li>
+                        <li><a href="#">Support</a></li>
+                        <li><a href="#">Blog</a></li>
+                    </ul>
+                </div>
+                <div class="column">
+                    <h4>Feature</h4>
+                    <ul>
+                        <li><a href="#">HIIT</a></li>
+                        <li><a href="#">Strength</a></li>
+                        <li><a href="#">Yoga</a></li>
+                        <li><a href="#">Cardio</a></li>
+                        <li><a href="#">Cycling</a></li>
+                    </ul>
+                </div>
+                <div class="column contact-footer">
+                    <h4>Contact & Social</h4>
+                    <p>123 saik Street, Chennai, TN</p>
+                    <p>+91-7867980-688</p>
+                    <p><a href="mailto:Fitness@fitnesscenter.com">Fitness@fitnesscenter.com</a></p>
+                    <div class="social-icons">
+                        <img src="images/dumble.webp" alt="Dumbbells">
+                        <p>Follow Us On :</p>
+                        <div>
+                            <a href="#"><i class="fab fa-youtube"></i></a>
+                            <a href="#"><i class="fab fa-google-plus-g"></i></a>
+                            <a href="#"><i class="fab fa-facebook-f"></i></a>
+                            <a href="#"><i class="fab fa-instagram"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>&copy; 2025 Fitness center. All rights reserved. | <a href="#">Terms & Conditions</a> | <a href="#">Privacy Policy</a></p>
+        </div>
+    </footer>
+<script>
+    const profile = document.getElementById('profile');
+    const dropdown = document.getElementById('profileDropdown');
+    const bell = document.getElementById('bell');
+    const notification = document.getElementById('notificationBox');
+
+    // Toggle dropdown
+    profile.addEventListener('click', () => {
+    dropdown.style.display = dropdown.style.display === 'block' ? 'none' : 'block';
+    notification.style.display = 'none';
+    });
+
+    // Toggle notification box
+    bell.addEventListener('click', () => {
+    notification.style.display = notification.style.display === 'block' ? 'none' : 'block';
+    dropdown.style.display = 'none';
+    });
+
+    // Hide both when clicking outside
+    document.addEventListener('click', (e) => {
+    if (!profile.contains(e.target) && !dropdown.contains(e.target) &&
+        !bell.contains(e.target) && !notification.contains(e.target)) {
+        dropdown.style.display = 'none';
+        notification.style.display = 'none';
+    }
+    });
+</script>
+
+</body>
+</html>

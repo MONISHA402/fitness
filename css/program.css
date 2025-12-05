@@ -1,0 +1,464 @@
+/* Basic Reset and Variables (Consistent) */
+:root {
+    --primary-red: #d11313;
+    --secondary-color: #000;
+    --text-color: #333;
+    --light-text: #777;
+    --background-color: #fff;
+    --white: #fff;
+    --dark-grey: #222;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    line-height: 1.6;
+    background-color: var(--background-color);
+    color: var(--text-color);
+}
+
+a {
+    text-decoration: none;
+    color: var(--text-color);
+}
+
+ul {
+    list-style: none;
+}
+
+.container {
+    max-width: 1300px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* --- Header / Navigation Bar (Consistent Style) --- */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 40px;
+    background-color: var(--white);
+    border-bottom: 1px solid #eee;
+}
+
+header .logo img { height: 40px; }
+.main-nav ul { display: flex; }
+.main-nav ul li { margin: 0 15px; }
+.main-nav ul li a { color: var(--secondary-color); padding-bottom: 5px; transition: color 0.3s; }
+.main-nav ul li.active a, .main-nav ul li a:hover { color: var(--primary-red); border-bottom: 2px solid var(--primary-red); }
+
+.search-profile { display: flex; align-items: center; }
+.search-box { display: flex; align-items: center; border: 1px solid #ccc; border-radius: 20px; padding: 5px 15px; margin-right: 20px; background-color: var(--white); }
+.search-box input { border: none; outline: none; padding-right: 10px; width: 150px; font-family: inherit; }
+.search-box i { color: var(--light-text); }
+.user-icons { display: flex; align-items: center; }
+.user-icons img { height: 30px; width: 30px; border-radius: 50%; object-fit: cover; margin-right: 15px; }
+.user-icons i { font-size: 18px; margin-left: 15px; cursor: pointer; color: var(--text-color); }
+.user-icons i:last-child { color: var(--dark-grey); }
+
+/* ================= DROPDOWN & NOTIFICATION ================= */
+
+.dropdown, .notification-box {
+    position: absolute;
+    top: 70px;
+    right: 40px;
+    background: white;
+    width: 250px;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    padding: 15px;
+    display: none;
+    z-index: 9999;
+}
+
+.dropdown h3, .notification-box h3 {
+    margin-bottom: 10px;
+    font-size: 16px;
+}
+
+.dropdown ul li {
+    padding: 8px;
+    cursor: pointer;
+    border-bottom: 1px solid #eee;
+}
+
+.dropdown ul li:hover {
+    background: #f5f5f5;
+}
+
+.notification-box ul li {
+    font-size: 14px;
+    margin-bottom: 10px;
+}
+/* --- Main Navigation --- */
+.main-nav {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding-left: 15px;
+    margin-top: 10px;
+}
+
+.nav-links {
+    display: flex;
+    gap: 25px;
+}
+
+.nav-links a {
+    font-weight: 500;
+    font-size: 1.5rem;
+    padding: 5px 0;
+    transition: color 0.2s;
+}
+
+.nav-links a:hover {
+    color: var(--primary-color);
+}
+
+.nav-links .active {
+    color: var(--primary-color);
+    border-bottom: 2px solid var(--primary-color);
+}
+
+
+/* --- Responsive Adjustments --- */
+@media (max-width: 768px) {
+    .header-container {
+        flex-direction: column;
+        gap: 15px;
+    }
+    .search-bar {
+        width: 100%;
+        margin: 0;
+    }
+    .main-nav {
+        padding-left: 0;
+        margin-top: 15px;
+    }
+    .nav-links {
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+    .modal-content {
+        padding: 20px;
+    }
+    .modal-content h2 {
+        font-size: 1.5em;
+        margin-bottom: 20px;
+    }
+    .input-group input, .login-btn {
+        padding: 10px;
+        font-size: 0.9em;
+    }
+    .social-login {
+        gap: 10px;
+    }
+    .social-icon {
+        width: 40px;
+        height: 40px;
+        font-size: 1em;
+    }
+}
+
+
+/* --- Layout Container --- */
+.category-page {
+    display: flex;
+    padding-top: 20px; 
+}
+
+/* --- New Filter Button Placement --- */
+.filter-toggle-main {
+    margin-right: 180px;
+    display: inline-flex;
+    align-items: center;
+    gap: 28px;
+    margin-bottom: 20px;
+    padding: 10px 15px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 1.1em;
+    font-weight: bold;
+    color: #333; 
+}
+
+/* --- Sidebar Overlay Styles (Critical Changes) --- */
+
+.sidebar {
+   
+    position: absolute;
+    top: 180px; /* Position below the main navigation/header */
+    left: 0;
+    width: 250px;
+    padding: 20px;
+    background-color:#E60000; /* Changed to white background for contrast */
+    color: #fff;
+    z-index: 100;
+    height: 1500px;
+    max-height: 150vh; /* Prevents it from being too tall */
+    overflow-y: auto;
+    border: 1px solid #ccc;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    opacity: 0;
+    pointer-events: none; /* Crucial: Allows clicking through when hidden */
+    transition: opacity 0.3s ease-in-out;
+}
+
+/* State that shows the sidebar when the button is clicked */
+.sidebar.open {
+    opacity: 1;
+    pointer-events: all; /* Crucial: Allows interaction when visible */
+}
+
+/* Close button style (for the overlay) */
+.close-sidebar {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: none;
+    border: none;
+    font-size: 1.2em;
+    cursor: pointer;
+    color: #333;
+}
+
+
+
+
+/* Styles for the filter sections */
+.filter-title {
+    font-size: 1.5em;
+    font-weight: bold;
+    margin-bottom: 20px;
+    color: white;
+}
+
+.filter-section h4 {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.4);
+    padding-bottom: 5px;
+    margin-top: 20px;
+    margin-bottom: 10px;
+}
+
+.checkbox-group label, .radio-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 0.9em;
+    cursor: pointer;
+}
+
+/* Submit button example */
+.submit-btn {
+    width: 100%;
+    padding: 10px;
+    background-color: #E60000;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    margin-top: 30px;
+    font-weight: bold;
+}
+
+/* --- Main Content & Products --- */
+
+
+.main-content {
+    flex-grow: 1 ; 
+    padding: 0 30px; 
+   
+    padding: 0 30px;
+}
+
+.page-title {
+    font-size: 1.8em;
+    margin-bottom: 20px;
+}
+
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(300px, 1fr));
+    gap: 20px;
+}
+
+.product-card {
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    overflow: hidden;
+    background: white;
+}
+
+.product-image {
+    position: relative;
+}
+
+.product-image img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    display: block;
+}
+
+/* Discount Badge */
+.discount-badge {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    background-color: var(--accent-color);
+    color: white;
+    padding: 3px 8px;
+    border-radius: 4px;
+    font-size: 0.8em;
+    z-index: 10;
+}
+
+/* Heart Icon Styling */
+.heart-icon {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    font-size: 1.2em;
+    color: white; /* Default color (white border) */
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: 50%;
+    padding: 5px;
+    cursor: pointer;
+    z-index: 10;
+}
+
+/* The key style for the red fill */
+.heart-icon.liked {
+    color: #E60000; /* Fills red when liked */
+    background: white;
+}
+
+/* Product Details */
+.card-content {
+    padding: 15px;
+}
+
+.card-content h3 {
+    font-size: 1.2em;
+    margin-bottom: 5px;
+}
+
+.card-content p {
+    font-size: 0.9em;
+    color: var(--light-text);
+    margin-bottom: 3px;
+}
+
+.card-content .trainer {
+    font-weight: bold;
+    color: var(--secondary-color);
+}
+
+.card-content .price {
+    color: var(--primary-red);
+    font-weight: bold;
+    margin-top: 10px;
+    margin-bottom: 15px;
+}
+
+.btn-subscribe {
+    display: block;
+    background-color: black;
+    color: white;
+    text-align: center;
+    padding: 8px 0;
+    border-radius: 5px;
+    font-weight: bold;
+    transition: background-color 0.3s;
+}
+
+.btn-subscribe:hover {
+    background-color: #a01010;
+}
+
+
+/* Filter Toggle Button (Initially hidden on desktop) */
+.filter-toggle {
+    display: none;
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    padding: 10px 15px;
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    z-index: 100;
+}
+
+/* --- Responsive Layout for Mobile --- */
+@media (max-width: 768px) {
+    .category-page {
+        flex-direction: column; /* Stacks sidebar and main content */
+    }
+
+    /* Show the filter toggle button */
+    .filter-toggle {
+        display: block; 
+    }
+
+    .sidebar {
+        /* Hide sidebar off-screen by default */
+        position: fixed;
+        height: 100%;
+        top: 0;
+        left: 0;
+        z-index: 99;
+        transform: translateX(-100%);
+    }
+
+    /* Class added by JS to show the sidebar */
+    .sidebar.open {
+        transform: translateX(0);
+        box-shadow: 2px 0 5px rgba(0, 0, 0, 0.5);
+    }
+    
+    .main-content {
+        padding: 20px;
+    }
+}
+
+
+/* --- Footer (Consistent Style) --- */
+footer {
+    background-color: gainsboro;
+    color: black;
+    padding: 40px 0 10px;
+    margin-top: 0; /* Keep flush with content */
+}
+
+.footer-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+    display: flex;
+    gap: 40px;
+}
+
+.footer-logo-section img { width: 50px; height: auto; }
+.footer-links { display: flex; flex: 1; justify-content: space-between; }
+.footer-links .column { flex: 1; }
+.footer-links h4 { font-size: 1.1em; margin-bottom: 15px; color:#e60000; }
+.footer-links ul li { margin-bottom: 8px; }
+.footer-links a { color: #000; font-size: 0.9em; }
+.footer-links a:hover { color: var(--primary-red); }
+.contact-footer p { margin-bottom: 8px; font-size: 0.9em; color: #000; }
+.contact-footer a { text-decoration: none; color: #000; }
+.contact-footer .social-icons { margin-top: 20px; display: flex; flex-direction: column; align-items: flex-start; position: relative; }
+.contact-footer .social-icons img { position: absolute; right: 0; top: -40px; width: 100px; height: 70px; object-fit: cover; border-radius: 4px; }
+.contact-footer .social-icons p { margin-bottom: 10px; }
+.contact-footer .social-icons div a { font-size: 1.5em; margin-right: 15px; color: black; }
+.copyright { text-align: center; padding-top: 20px; margin-top: 20px; border-top: 1px solid #333; font-size: 0.8em; }
+.copyright p, .copyright a { color: #000; text-decoration: none; }

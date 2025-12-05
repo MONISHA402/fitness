@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fitness Center Programs</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/prog2.css">
+</head>
+<body>
+
+   <header>
+        <div class="logo">
+            <img src="images/logo.png" alt="Fitness Center Logo">
+        </div>
+        <nav class="main-nav">
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li class="active"><a href="program.html">Programs</a></li>
+                <li><a href="tracking.html">Tracking</a></li>
+                <li><a href="subscription.html">Subscriptions</a></li>
+                <li><a href="blog.html">Blogs</a></li>
+                <li><a href="contact.html">Contact us</a></li>
+            </ul>
+        </nav>
+        <div class="search-profile">
+            <div class="search-box">
+                <input type="text" placeholder="Search programs">
+                <i class="fas fa-search"></i>
+            </div>
+            <div class="user-icons " id="logged-in-icons">
+                <img src="images/Photo by Clem Onojeghuo.png" alt="User Profile" class="profile" id="profile">
+                <a href="wishlist.html" class="icon-btn"><i class="fas fa-heart"></i></a>
+                <a href="#" class="icon-btn" id="bell"><i class="fas fa-bell"></i></a>
+            </div>
+        </div>
+    </header>
+    <!-- Profile Dropdown -->
+<div class="dropdown" id="profileDropdown">
+    <h3>My Accounts</h3>
+    <ul>
+        <a href="myacc.html" style="text-decoration: none;"><li>Personal Information</li></a>
+        <a href="premium.html"  style="text-decoration: none;"><li>My Program</li></a>
+        <a href="psw.html"  style="text-decoration: none;"><li>Password Manager</li></a>
+        <a href="logout.html"  style="text-decoration: none;"><li>Logout</li></a>
+    </ul>
+</div>
+
+<!-- Notification Box -->
+<div class="notification-box" id="notificationBox">
+    <h3>Program Notification Messages</h3>
+    <ul>
+        <li>“New program Available.”</li>
+        <li>“New program Alert!.”</li>
+        <li>“Advance fitneswellness Techniques!” is now live.start learning the latest in worlswide and user flows today.</li>
+    </ul>
+</div>
+
+    <main class="content-container">
+        <aside class="sidebar">
+            <div class="filter-section red-bg">
+                <h3>Types of Program</h3>
+                <label><input type="checkbox" checked> Weight loss</label>
+                <label><input type="checkbox"> Muscle gain</label>
+                <label><input type="checkbox"> Flexibility / Mindfulness</label>
+                <label><input type="checkbox"> Endurance</label>
+                <label><input type="checkbox"> General fitness</label>
+                <label><input type="checkbox"> Strength training</label>
+            </div>
+
+            <div class="filter-section red-bg">
+                <h3>Program Type</h3>
+                <label><input type="radio" name="program-type" checked> Daily workouts</label>
+                <label><input type="radio" name="program-type"> Personal Trainings</label>
+                <label><input type="radio" name="program-type"> Corporate wellness</label>
+                <label><input type="radio" name="program-type"> Video Based session</label>
+                <label><input type="radio" name="program-type"> Home workouts</label>
+            </div>
+
+            <div class="filter-section red-bg">
+                <h3>Duration</h3>
+                <label><input type="radio" name="duration" checked> 6 days</label>
+                <label><input type="radio" name="duration"> 1 Week</label>
+                <label><input type="radio" name="duration"> 14 days</label>
+                <label><input type="radio" name="duration"> 30 days</label>
+                <label><input type="radio" name="duration"> 3 Month</label>
+                <label><input type="radio" name="duration"> Ongoing</label>
+            </div>
+
+            <div class="filter-section red-bg">
+                <h3>Subscription Type</h3>
+                <label><input type="radio" name="subscription" checked> Basic plan</label>
+                <label><input type="radio" name="subscription"> Premium plan</label>
+                <label><input type="radio" name="subscription"> Standard plan</label>
+            </div>
+
+            <div class="filter-section red-bg">
+                <h3>Ratings</h3>
+                <label><input type="radio" name="rating"> 5 star <span class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span></label>
+                <label><input type="radio" name="rating"> 4 star <span class="stars">&#9733;&#9733;&#9733;&#9733;&#9734;</span> & above</label>
+            </div>
+
+            <button class="submit-button">Submit</button>
+        </aside>
+
+        <section class="program-grid">
+            <div class="program-card">
+                <div class="card-image-placeholder" style="background-image: url('images/exercise.webp');">
+                    <i class="fas fa-bookmark card-bookmark"></i>
+                </div>
+                <div class="card-content">
+                    <h4>Weight loss program</h4>
+                    <p><strong>6 weeks</strong></p>
+                    <p>Daily 1 hour session</p>
+                    <p>Trainer: **Thompson**</p>
+                    <p class="price">Rupees **2500/Month**</p>
+                    <a href="subscription.html" style="text-decoration: none;"> <button class="subscribe-button">SUBSCRIBE</button></a>
+                </div>
+            </div>
+
+            <div class="program-card">
+                <div class="card-image-placeholder" style="background-image: url('images/1.webp');">
+                    <i class="fas fa-bookmark card-bookmark"></i>
+                </div>
+                <div class="card-content">
+                    <h4>Weight loss program</h4>
+                    <p><strong>6 weeks</strong></p>
+                    <p>Daily 1 hour session</p>
+                    <p>Trainer: **Thompson**</p>
+                    <p class="price">Rupees **2500/Month**</p>
+                     <a href="subscription.html" style="text-decoration: none;"> <button class="subscribe-button">SUBSCRIBE</button></a>
+                </div>
+            </div>
+
+            <div class="program-card">
+                <div class="card-image-placeholder" style="background-image: url('images/2.webp');">
+                    <i class="fas fa-bookmark card-bookmark"></i>
+                </div>
+                <div class="card-content">
+                    <h4>Weight loss program</h4>
+                    <p><strong>6 weeks</strong></p>
+                    <p>Daily 1 hour session</p>
+                    <p>Trainer: **Thompson**</p>
+                    <p class="price">Rupees **2500/Month**</p>
+                     <a href="subscription.html" style="text-decoration: none;"> <button class="subscribe-button">SUBSCRIBE</button></a>
+                </div>
+            </div>
+
+            <div class="program-card">
+                <div class="card-image-placeholder" style="background-image: url('images/3.webp');">
+                    <i class="fas fa-bookmark card-bookmark"></i>
+                </div>
+                <div class="card-content">
+                    <h4>Weight loss program</h4>
+                    <p><strong>6 weeks</strong></p>
+                    <p>Daily 1 hour session</p>
+                    <p>Trainer: **Thompson**</p>
+                    <p class="price">Rupees **2500/Month**</p>
+                     <a href="subscription.html" style="text-decoration: none;"> <button class="subscribe-button">SUBSCRIBE</button></a>
+                </div>
+            </div>
+
+            <div class="program-card">
+                <div class="card-image-placeholder" style="background-image: url('images/5.webp');">
+                    <i class="fas fa-bookmark card-bookmark"></i>
+                </div>
+                <div class="card-content">
+                    <h4>Weight loss program</h4>
+                    <p><strong>6 weeks</strong></p>
+                    <p>Daily 1 hour session</p>
+                    <p>Trainer: **Thompson**</p>
+                    <p class="price">Rupees **2500/Month**</p>
+                     <a href="subscription.html" style="text-decoration: none;"> <button class="subscribe-button">SUBSCRIBE</button></a>
+                </div>
+            </div>
+
+            <div class="program-card">
+                <div class="card-image-placeholder" style="background-image: url('images/cardio.jpg');">
+                    <i class="fas fa-bookmark card-bookmark"></i>
+                </div>
+                <div class="card-content">
+                    <h4>Weight loss program</h4>
+                    <p><strong>6 weeks</strong></p>
+                    <p>Daily 1 hour session</p>
+                    <p>Trainer: **Thompson**</p>
+                    <p class="price">Rupees **2500/Month**</p>
+                     <a href="subscription.html" style="text-decoration: none;"> <button class="subscribe-button">SUBSCRIBE</button></a>
+                </div>
+            </div>
+
+            <div class="program-card">
+                <div class="card-image-placeholder" style="background-image: url('images/image.png');">
+                    <i class="fas fa-bookmark card-bookmark"></i>
+                </div>
+                <div class="card-content">
+                    <h4>Weight loss program</h4>
+                    <p><strong>6 weeks</strong></p>
+                    <p>Daily 1 hour session</p>
+                    <p>Trainer: **Thompson**</p>
+                    <p class="price">Rupees **2500/Month**</p>
+                     <a href="subscription.html" style="text-decoration: none;"> <button class="subscribe-button">SUBSCRIBE</button></a>
+                </div>
+            </div>
+            
+            <div class="program-card">
+                <div class="card-image-placeholder" style="background-image: url('images/image3.webp');">
+                    <i class="fas fa-bookmark card-bookmark"></i>
+                </div>
+                <div class="card-content">
+                    <h4>Weight loss program</h4>
+                    <p><strong>6 weeks</strong></p>
+                    <p>Daily 1 hour session</p>
+                    <p>Trainer: **Thompson**</p>
+                    <p class="price">Rupees **2500/Month**</p>
+                     <a href="subscription.html" style="text-decoration: none;"> <button class="subscribe-button">SUBSCRIBE</button></a>
+                </div>
+            </div>
+
+            <div class="program-card">
+                <div class="card-image-placeholder" style="background-image: url('images/strenth.webp');">
+                    <i class="fas fa-bookmark card-bookmark"></i>
+                </div>
+                <div class="card-content">
+                    <h4>Weight loss program</h4>
+                    <p><strong>6 weeks</strong></p>
+                    <p>Daily 1 hour session</p>
+                    <p>Trainer: **Thompson**</p>
+                    <p class="price">Rupees **2500/Month**</p>
+                     <a href="subscription.html" style="text-decoration: none;"> <button class="subscribe-button">SUBSCRIBE</button></a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+   <footer>
+        <div class="footer-content">
+            <div class="footer-logo-section">
+                <img src="images/logo.png" alt="Fitness Center Logo">
+            </div>
+            <div class="footer-links">
+                <div class="column">
+                    <h4>About Us</h4>
+                    <ul>
+                        <li><a href="#">Who We Are</a></li>
+                        <li><a href="#">Our Mission</a></li>
+                        <li><a href="#">How It Works</a></li>
+                        <li><a href="#">Success</a></li>
+                        <li><a href="#">Courses</a></li>
+                    </ul>
+                </div>
+                <div class="column">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#">Browse</a></li>
+                        <li><a href="#">Packages</a></li>
+                        <li><a href="#">Categories</a></li>
+                        <li><a href="#">Support</a></li>
+                        <li><a href="#">Blog</a></li>
+                    </ul>
+                </div>
+                <div class="column">
+                    <h4>Feature</h4>
+                    <ul>
+                        <li><a href="#">HIIT</a></li>
+                        <li><a href="#">Strength</a></li>
+                        <li><a href="#">Yoga</a></li>
+                        <li><a href="#">Cardio</a></li>
+                        <li><a href="#">Cycling</a></li>
+                    </ul>
+                </div>
+                <div class="column contact-footer">
+                    <h4>Contact & Social</h4>
+                    <p>123 saik Street, Chennai, TN</p>
+                    <p>+91-7867980-688</p>
+                    <p><a href="mailto:Fitness@fitnesscenter.com">Fitness@fitnesscenter.com</a></p>
+                    <div class="social-icons">
+                        <img src="images/dumble.webp" alt="Dumbbells">
+                        <p>Follow Us On :</p>
+                        <div>
+                            <a href="#"><i class="fab fa-youtube"></i></a>
+                            <a href="#"><i class="fab fa-google-plus-g"></i></a>
+                            <a href="#"><i class="fab fa-facebook-f"></i></a>
+                            <a href="#"><i class="fab fa-instagram"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>&copy; 2025 Fitness center. All rights reserved. | <a href="#">Terms & Conditions</a> | <a href="#">Privacy Policy</a></p>
+        </div>
+    </footer>
+<script>
+    const profile = document.getElementById('profile');
+    const dropdown = document.getElementById('profileDropdown');
+    const bell = document.getElementById('bell');
+    const notification = document.getElementById('notificationBox');
+
+    // Toggle dropdown
+    profile.addEventListener('click', () => {
+    dropdown.style.display = dropdown.style.display === 'block' ? 'none' : 'block';
+    notification.style.display = 'none';
+    });
+
+    // Toggle notification box
+    bell.addEventListener('click', () => {
+    notification.style.display = notification.style.display === 'block' ? 'none' : 'block';
+    dropdown.style.display = 'none';
+    });
+
+    // Hide both when clicking outside
+    document.addEventListener('click', (e) => {
+    if (!profile.contains(e.target) && !dropdown.contains(e.target) &&
+        !bell.contains(e.target) && !notification.contains(e.target)) {
+        dropdown.style.display = 'none';
+        notification.style.display = 'none';
+    }
+    });
+</script>
+
+
+</body>
+</html>
